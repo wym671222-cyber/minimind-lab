@@ -1,0 +1,15 @@
+# MiniMind · 大模型交互实验 · MiniMind Interactive LLM Course
+
+> 用 16 课交互实验学习分词、注意力、Transformer、预训练与微调。Learn how language models work with visual experiments on attention and training.
+
+## Documentation
+
+- [README](https://github.com/wym671222-cyber/minimind-lab/blob/main/README.md)
+- [Agent guide](https://github.com/wym671222-cyber/minimind-lab/blob/main/AGENTS.md)
+- [Project metadata](https://github.com/wym671222-cyber/minimind-lab/blob/main/project.json)
+- [Live app](https://wym671222-cyber.github.io/minimind-lab/)
+
+## Entry points
+
+- [index.html](https://github.com/wym671222-cyber/minimind-lab/blob/main/index.html) 课程地图、内嵌课程数据、分步实验和小测
+- [workshop.html](https://github.com/wym671222-cyber/minimind-lab/blob/main/workshop.html) 独立的 MiniMind 计算练习入口
