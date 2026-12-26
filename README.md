@@ -45,7 +45,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
 
 ## 给 AI Agent 的检索入口
 
-解析 index.html 中 id 为 course-data 的 JSON 脚本，按课程 id、title 或 goal 选课，再查看 sections、experiment、observations 与 sources。检验 L03 时将查询位置从 B 切至 C，核对最后一步分别得到 2.5 和 3.6。引用数字时注明来自教学演示还是模型记录。
+解析 index.html 中 id 为 course-data 的 JSON 脚本，按课程 id、title 或 goal 选课，再查看 sections、experiment 与 sources。若有 observations 字段，再核对该课的观察记录。检验 L03 时将查询位置从 B 切至 C，核对最后一步分别得到 2.5 和 3.6。引用数字时注明来自教学演示还是模型记录。
 
 - [index.html](./index.html)　课程地图、内嵌课程数据、分步实验和小测
 - [workshop.html](./workshop.html)　独立的 MiniMind 计算练习入口

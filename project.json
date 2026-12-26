@@ -39,7 +39,7 @@
       "purpose": "独立的 MiniMind 计算练习入口"
     }
   ],
-  "usage": "解析 index.html 中 id 为 course-data 的 JSON 脚本，按课程 id、title 或 goal 选课，再查看 sections、experiment、observations 与 sources。检验 L03 时将查询位置从 B 切至 C，核对最后一步分别得到 2.5 和 3.6。引用数字时注明来自教学演示还是模型记录。",
+  "usage": "解析 index.html 中 id 为 course-data 的 JSON 脚本，按课程 id、title 或 goal 选课，再查看 sections、experiment 与 sources。若有 observations 字段，再核对该课的观察记录。检验 L03 时将查询位置从 B 切至 C，核对最后一步分别得到 2.5 和 3.6。引用数字时注明来自教学演示还是模型记录。",
   "limitations": "页面既有教学用的简化数字，也有 MiniMind 的计算记录。上例中的三组数是讲解因果遮罩的教学值。浏览器用于阅读和交互演示，实际训练另需准备上游代码、运行环境、算力与数据。",
   "catalogue": {
     "titleEn": "MiniMind · Interactive LLM Lab",
