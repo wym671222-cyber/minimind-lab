@@ -1,33 +1,37 @@
-[![MiniMind · 大模型交互实验 · MiniMind Interactive LLM Course](ross-guide/cover.svg)](https://wym671222-cyber.github.io/minimind-lab/)
+# [![MiniMind · 大模型交互实验 · MiniMind Interactive LLM Course · 动手做注意力实验](ross-guide/cover.svg)](https://aiross.wang/apps/minimind/)
 
-# MiniMind · 大模型交互实验 · MiniMind Interactive LLM Course
+**[动手做注意力实验 ↗](https://aiross.wang/apps/minimind/)** · [个人主页](https://aiross.wang/projects/minimind) · [GitHub 版](https://wym671222-cyber.github.io/minimind-lab/)
 
-**[在线体验 ↗](https://wym671222-cyber.github.io/minimind-lab/)**　·　[使用示例](#使用示例)　·　[Agent 指南](AGENTS.md)　·　[全部探索](https://wym671222-cyber.github.io/ross-explorations/)
+训练时，模型明明拿到了整句话，为什么还得自己猜下一个词？在第 3 课里，把查询位置从中间挪到最后，你会看到一格原本读不到的信息参与了计算。这套 16 课的交互教程从一个词的预测讲起，一路带你走到本地训练。
 
-模型在预测下一个词时，能从前文读到什么？这套中文交互课程把计算拆成可以暂停、切换输入和手算的步骤。初学者可以跟着 16 课从分词学到训练，授课者也可以单独打开一个实验做演示。
+[![MiniMind · 大模型交互实验界面全览](ross-guide/overview.png)](https://aiross.wang/apps/minimind/)
 
-[![MiniMind · 大模型交互实验界面全览](ross-guide/overview.png)](https://wym671222-cyber.github.io/minimind-lab/)
+看学习地图的两行箭头。绿色一行讲模型如何选出下一个词，橙色一行讲猜错后怎样改参数。点「注意力」就能跳到下面的实验。
 
-左侧按模型内部、训练、推理与评估、训练自己的模型分成四个阶段。右侧学习地图把生成一个词与训练一步分别画成一行，点任意环节可跳到对应课程。
+## 从 2.5 到 3.6，哪一格变了？
 
-## 适合做什么
+1. 进入 L03「注意力怎样利用前文」，在原理实验台找到「当前位置可以看谁，又会取走多少信息」。 [直接打开示例 ↗](https://aiross.wang/apps/minimind/#course=L03)
+2. 选「B · 中间一格」，点数字 3。A、B、C 的值分别为 1、3、5。这时 C 的值再大也不会影响结果，看看它分到了多少权重。
+3. 先算 1 × 25% + 3 × 75%，再点数字 4 核对，结果是 2.5。
+4. 换到「C · 最后一格」，回到第 3 步看新的比例。用 1 × 20% + 3 × 30% + 5 × 50% 算一遍，再到第 4 步核对结果 3.6。
 
-| 如果你想 | 可以这样用 |
+[![MiniMind · 大模型交互实验 · 从 2.5 到 3.6，哪一格变了？](ross-guide/detail.png)](https://aiross.wang/apps/minimind/#course=L03)
+
+右侧有两组数字。上方动画展示「我想训练」中的信息怎样汇合。下方才是这次手算用的三格实验，灰色的 C 被遮住，A 和 B 分别拿到 25% 和 75%。
+
+> 看注意力图时，先问「这个位置能读到谁」，再问「能读到的内容各占多少」。第一问由因果遮罩决定，第二问才轮到匹配分数。
+
+## 还能怎样用
+
+| 想解决的问题 | 可以从这里开始 |
 | --- | --- |
-| 看懂一次预测 | 逐步观察 token 编号、向量、注意力、候选打分与解码。 |
-| 检查自己的理解 | 在实验台暂停或单步推进，先算再看结果，用随堂小测找出容易混淆的步骤。 |
-| 规划本地训练 | 从 L13 开始估算设备能承载的模型，再按课程练习小样本预训练、监督微调和效果验收。 |
+| 第一次接触大模型 | 从 L01 的「我想训练自己的小模型」开始，跟着分词、查表和打分，看看模型怎样续写一句话。 |
+| 给同学讲注意力 | 把 L03 停在第 3 步，请大家先猜哪一格会被遮住，再手算混合结果。 |
+| 准备训练小模型 | 先到 L13 估算设备能承载的模型大小，再决定如何做预训练、微调和验收。 |
 
-## 使用示例
+### 要先装 Python、下载模型才能跟着做吗？
 
-1. 打开 L03「注意力怎样利用前文」，找到原理实验台的「当前位置可以看谁，又会取走多少信息」。
-2. 保留「B · 中间一格」，连点两次「下一步」，观察 A、B、C 三格分别得到 25%、75%、0% 的权重。
-3. 再点一次「下一步」，用 1 × 25% + 3 × 75% 验算混合结果 2.5。
-4. 把发起查询的位置改成「C · 最后一格」，查看第 4 步，比较第三格参与计算后得到的 3.6。
-
-![MiniMind · 大模型交互实验操作示例](ross-guide/detail.png)
-
-右侧下方的第 3 步里，查询从位置 B 发出，右边的 C 被因果遮罩挡住，分到 0%。上方动画还可以切换输入前文，观察信息怎样汇合。
+三格实验在浏览器里就能做。课程后半段如果要真的训练模型，再按训练章节准备代码、环境和数据。
 
 ## 使用范围
 
@@ -35,9 +39,11 @@
 
 ## 本地预览
 
-下载本仓库并在仓库根目录执行以下命令，用浏览器打开 [本地预览](http://127.0.0.1:8080/minimind-lab/)。
+在 macOS 或 Linux 上准备 Git 和 Python 3，复制下面整段命令，即可预览仓库里的静态页面。启动后打开 [本地预览](http://127.0.0.1:8080/minimind-lab/)，按 `Ctrl+C` 停止。
 
 ```sh
+git clone --depth 1 https://github.com/wym671222-cyber/minimind-lab.git
+cd minimind-lab
 site=$(mktemp -d)
 ln -s "$PWD/." "$site/minimind-lab"
 python3 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
@@ -50,7 +56,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory "$site"
 - [index.html](./index.html)　课程地图、内嵌课程数据、分步实验和小测
 - [workshop.html](./workshop.html)　独立的 MiniMind 计算练习入口
 
-可检索的任务包括 「大模型注意力机制和因果遮罩可视化实验」、「中文 MiniMind 从分词到预训练与监督微调教程」。
+可检索的任务包括「大模型注意力机制和因果遮罩可视化实验」、「中文 MiniMind 从分词到预训练与监督微调教程」。
 
 interactive transformer attention and causal masking demo · learn token prediction and LLM training with MiniMind
 
@@ -59,3 +65,5 @@ interactive transformer attention and causal masking demo · learn token predict
 ## 来源与许可
 
 课程基于 [jingyaogong/minimind](https://github.com/jingyaogong/minimind)。各课附有相关模型、数据集或训练脚本的参考出处。
+
+**[打开「MiniMind · 大模型交互实验」↗](https://aiross.wang/apps/minimind/)**　·　[个人主页](https://aiross.wang/projects/minimind)　·　[全部探索](https://wym671222-cyber.github.io/ross-explorations/)

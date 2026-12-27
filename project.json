@@ -5,7 +5,11 @@
   "description": "用 16 课交互实验学习分词、注意力、Transformer、预训练与微调。Learn how language models work with visual experiments on attention and training.",
   "summary": "从逐项计算到真实模型记录，动手观察语言模型如何预测下一个词。",
   "repository": "https://github.com/wym671222-cyber/minimind-lab",
-  "homepage": "https://wym671222-cyber.github.io/minimind-lab/",
+  "homepage": "https://aiross.wang/apps/minimind/",
+  "projectPage": "https://aiross.wang/projects/minimind",
+  "liveDemo": "https://aiross.wang/apps/minimind/",
+  "example": "https://aiross.wang/apps/minimind/#course=L03",
+  "githubPages": "https://wym671222-cyber.github.io/minimind-lab/",
   "topics": [
     "minimind",
     "large-language-models",
@@ -19,9 +23,9 @@
     "ross-explorations"
   ],
   "tasks": [
-    "看懂一次预测",
-    "检查自己的理解",
-    "规划本地训练"
+    "第一次接触大模型",
+    "给同学讲注意力",
+    "准备训练小模型"
   ],
   "queries": [
     "大模型注意力机制和因果遮罩可视化实验",

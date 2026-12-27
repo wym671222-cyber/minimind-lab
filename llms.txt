@@ -7,7 +7,10 @@
 - [README](https://github.com/wym671222-cyber/minimind-lab/blob/main/README.md)
 - [Agent guide](https://github.com/wym671222-cyber/minimind-lab/blob/main/AGENTS.md)
 - [Project metadata](https://github.com/wym671222-cyber/minimind-lab/blob/main/project.json)
-- [Live app](https://wym671222-cyber.github.io/minimind-lab/)
+- [Project on aiross.wang](https://aiross.wang/projects/minimind)
+- [Live app](https://aiross.wang/apps/minimind/)
+- [Example](https://aiross.wang/apps/minimind/#course=L03)
+- [GitHub Pages](https://wym671222-cyber.github.io/minimind-lab/)
 
 ## Entry points
 
